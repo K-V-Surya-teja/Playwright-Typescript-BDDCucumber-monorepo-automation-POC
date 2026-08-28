@@ -1,0 +1,37 @@
+{
+  "cucumber.glue": [
+    "web/steps/**/*.ts",
+    "web/hooks/**/*.ts",
+    "web/support/**/*.ts",
+    "api/steps/**/*.ts",
+    "api/hooks/**/*.ts",
+    "api/support/**/*.ts",
+    "mobile/steps/**/*.ts",
+    "mobile/support/**/*.ts",
+    "android/steps/**/*.ts",
+    "android/support/**/*.ts"
+  ],
+  "cucumber.features": [
+    "web/features/**/*.feature",
+    "api/features/**/*.feature",
+    "mobile/features/**/*.feature",
+    "android/features/**/*.feature"
+  ],
+  "cucumber.formatOptions": {
+    "snippetInterface": "async-await"
+  },
+  "[gherkin]": {
+    "editor.defaultFormatter": "CucumberOpen.cucumber-official"
+  },
+  "cucumber.requireModule": ["tsx/cjs"],
+  "cucumber.profiles": {
+    "web": {
+      "paths": ["web/features/**/*.feature"],
+      "require": ["web/steps/**/*.ts", "web/hooks/**/*.ts", "web/support/**/*.ts"]
+    },
+    "api": {
+      "paths": ["api/features/**/*.feature"],
+      "require": ["api/steps/**/*.ts", "api/support/**/*.ts"]
+    }
+  }
+}

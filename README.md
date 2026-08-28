@@ -8,6 +8,8 @@ The framework follows the **Page Object Model (POM)** approach and uses **Cucumb
 
 The project is also structured as a **Monorepo Skeleton**, allowing Web, Mobile, and API automation teams to work within a common repository while maintaining separate automation components.
 
+The framework includes both **Cucumber HTML reports** and **Allure reports** for test result visibility and reporting.
+
 ## Technology Stack
 
 - **Automation Tool:** Playwright
@@ -17,6 +19,14 @@ The project is also structured as a **Monorepo Skeleton**, allowing Web, Mobile,
 - **Test Runner:** Playwright
 - **Application Under Test:** ParaBank
 - **Architecture:** Monorepo
+- **Reporting:** Cucumber HTML report + Allure report
+
+## Reporting
+
+This project generates the following reports:
+
+- **Cucumber HTML report:** generated in the `reports/` folder
+- **Allure report:** generated from `allure-results` and exposed via the `allure:generate` and `allure:open` scripts
 
 ## Monorepo Structure
 
@@ -56,3 +66,8 @@ anz-automation-poc/
 ├── playwright.config.ts
 ├── package.json
 └── tsconfig.json
+
+
+env file should contain
+WEB_BASE_URL=https://parabank.parasoft.com/parabank/index.htm
+BROWSER=chromium

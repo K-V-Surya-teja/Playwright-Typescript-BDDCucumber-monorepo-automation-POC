@@ -6,7 +6,7 @@ import billPayData from '../test_data/paraBankData.json';
 
 const details = billPayData.billPay as BillPayDetails;
 
-Given('the customer navigates to Bill Pay', async function (this: CustomWorld) {
+When('the customer navigates to Bill Pay', async function (this: CustomWorld) {
   const billPayPage = new BillPayPage(this.page);
   await billPayPage.open();
 });

@@ -1,3 +1,5 @@
+const { report } = require('node:process');
+
 require('dotenv').config();
 
 module.exports = {
@@ -23,9 +25,13 @@ module.exports = {
 
     requireModule: ["tsx/cjs"],
 
-    format: ["progress", "html:reports/web-cucumber-report.html"],
+    format: ["progress", 
+      "html:reports/web-cucumber-report.html",
+       "allure-cucumberjs/reporter",
+    ],
+    formatOptions: {resultsDir: "allure-results"},
 
-    parallel: Number(process.env.PARALLEL_WORKERS || 1),
+    parallel:  5,
 
     publishQuiet: true,
   },
